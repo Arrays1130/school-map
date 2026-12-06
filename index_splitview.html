@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>i-Link College AR Indoor Navigation | Live View</title>
+
+    <!-- CDN Libraries: FontAwesome, Leaflet, Three.js, html5-qrcode -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+
+<div id="app-container">
+    <!-- ====================================================
+         TOP HALF: LIVE AR CAMERA & 3D CYAN ARROW TRAIL
+         ==================================================== -->
+    <div id="top-ar-container">
+        <!-- Live rear camera feed -->
+        <video id="camera-feed" autoplay playsinline muted></video>
+        <div class="camera-fallback-bg"></div>
+
+        <!-- Floating 3D/HTML Google Maps Waypoint (Blue Disc + White Name Pill) -->
+        <div id="ar-floating-badge">
+            <div class="gmap-ar-disc">
+                <i id="ar-waypoint-icon" class="fa-solid fa-arrow-left"></i>
+            </div>
+            <div class="gmap-ar-pill">
+                <span class="badge-title">to COMLAB 1 - E107</span>
+            </div>
+        </div>
+
+        <!-- Top HUD Overlay -->
+        <div class="ar-hud-overlay">
+            <!-- Top Branding & Action Pills -->
+            <div class="ar-hud-top-bar">
+                <div class="school-brand">
+                    <div class="brand-dot"></div>
+                    <div>
+                        <div class="brand-title">i-LINK AR NAV</div>
+                        <div class="brand-sub">Indoor Live View</div>
+                    </div>
+                </div>
+
+                <div class="top-actions">
+                    <button id="btn-open-qr" class="btn-hud-pill">
+                        <i class="fa-solid fa-qrcode"></i> Scan QR
+                    </button>
+                    <button id="btn-toggle-tilt" class="btn-hud-pill" title="Toggle 50/50 vs 85% Top-Down Mini-Map">
+                        <i class="fa-solid fa-mobile-screen"></i> Tilt View
+                    </button>
+                    <button id="btn-toggle-admin" class="btn-hud-pill" title="Visual Node Editor">
+                        <i class="fa-solid fa-draw-polygon"></i> Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Turn-by-Turn Guidance Banner -->
+            <div id="ar-guidance-card" class="ar-guidance-card">
+                <div class="guidance-icon-box">
+                    <i id="guidance-icon" class="fa-solid fa-arrow-up"></i>
+                </div>
+                <div class="guidance-text-content">
+                    <div id="guidance-text-main" class="guidance-main-text">Walk straight along hallway</div>
+                    <div id="guidance-text-sub" class="guidance-sub-text">Next: School Lobby Center</div>
+                </div>
+                <div id="guidance-dist-pill" class="guidance-dist-pill">12 m</div>
+            </div>
+
+            <!-- Compass Strip / Desktop Heading Fallback -->
+            <div class="compass-tape-bar">
+                <i class="fa-regular fa-compass"></i>
+                <span id="compass-heading-text">0° N</span>
+                <!-- Desktop Heading Slider Fallback -->
+                <input type="range" id="desktop-heading-slider" min="0" max="360" value="0" style="width: 70px; height: 4px; accent-color: #00f2fe; margin-left: 6px;" title="Rotate Camera Heading (Desktop)">
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================
+         BOTTOM HALF: INTERACTIVE 2D LEAFLET MINI-MAP
+         ==================================================== -->
+    <div id="bottom-map-container">
+        <!-- Top Blue Capsule Banner (Appears when map is expanded / phone tilted down) -->
+        <div class="gmap-top-tilt-banner" id="gmap-top-tilt-banner">
+            <div class="tilt-icon-box"><i id="gmap-tilt-icon" class="fa-solid fa-arrow-left"></i></div>
+            <span id="gmap-tilt-dest-text">to COMLAB 1 - E107</span>
+        </div>
+
+        <!-- Route Selector Header -->
+        <div class="map-nav-header">
+            <div class="route-selector-card">
+                <div class="dropdown-row">
+                    <div class="dropdown-badge badge-start"><i class="fa-solid fa-person-walking"></i></div>
+                    <select id="select-start-room" class="room-select-input">
+                        <!-- Populated by app.js -->
+                    </select>
+                </div>
+                <div class="dropdown-row">
+                    <div class="dropdown-badge badge-target"><i class="fa-solid fa-location-dot"></i></div>
+                    <select id="select-dest-room" class="room-select-input">
+                        <!-- Populated by app.js -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Floor Filter Bar -->
+            <div class="map-filter-bar">
+                <button class="btn-filter-chip active" data-floor="all">All Zones</button>
+                <button class="btn-filter-chip" data-floor="1">1st Floor</button>
+                <button class="btn-filter-chip" data-floor="2">2nd Floor (JPDD)</button>
+                <button class="btn-filter-chip" data-floor="3">3rd Floor (JPDD)</button>
+            </div>
+        </div>
+
+        <!-- Leaflet Map Container -->
+        <div id="leaflet-map"></div>
+
+        <!-- Bottom Floating Destination Card (Matching YouTube Short Video) -->
+        <div class="gmap-bottom-dest-card" id="bottom-dest-card">
+            <div class="dest-card-avatar">
+                <img id="bottom-card-avatar-img" src="assets/images/ilink/logo.jpg" alt="Room Photo" onerror="this.src='assets/images/ilink/bld_e.jpg'">
+            </div>
+            <div class="dest-card-info">
+                <div class="dest-card-title" id="bottom-card-dest-title">COMLAB 1 - E107</div>
+                <div class="dest-card-sub" id="bottom-card-dest-sub">12 m away • Floor 1 • North Wing</div>
+            </div>
+            <button class="btn-card-got-it" id="btn-card-got-it">Got it</button>
+        </div>
+
+        <!-- Bottom Action Bar (Simulator, Pedometer, Auto-Walk) -->
+        <div class="map-bottom-action-bar">
+            <div class="pedometer-badge">
+                <i class="fa-solid fa-shoe-prints"></i>
+                <span id="pedometer-display">0 steps</span>
+            </div>
+
+            <button id="btn-step-forward" class="btn-action-primary">
+                <i class="fa-solid fa-forward-step"></i> Step Forward ▶
+            </button>
+
+            <button id="btn-auto-walk" class="btn-action-secondary">
+                <i class="fa-solid fa-play"></i> Auto-Walk
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================
+     MODAL 1: QR CODE SPATIAL RELOCALIZATION
+     ==================================================== -->
+<div id="modal-qr-scanner" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div class="modal-title">
+                <i class="fa-solid fa-qrcode"></i> Scan Checkpoint QR
+            </div>
+            <button id="btn-close-qr" class="btn-close-modal">&times;</button>
+        </div>
+
+        <div id="qr-reader" class="qr-scanner-box"></div>
+
+        <div style="font-size: 11px; color: var(--text-muted); text-align: center;">
+            Point your camera at a physical wall checkpoint QR code or tap a preset below:
+        </div>
+
+        <div class="qr-presets-grid">
+            <button class="btn-qr-chip" data-qr="ILINK_GUARD">
+                <span>Guard House</span>
+                <small>Main Entrance (0°)</small>
+            </button>
+            <button class="btn-qr-chip" data-qr="ILINK_LOBBY">
+                <span>School Lobby</span>
+                <small>Main Center (270°)</small>
+            </button>
+            <button class="btn-qr-chip" data-qr="ILINK_STAGE">
+                <span>Stage Platform</span>
+                <small>Canteen Walkway (270°)</small>
+            </button>
+            <button class="btn-qr-chip" data-qr="ILINK_FIELD">
+                <span>Main Field</span>
+                <small>Safety Area (270°)</small>
+            </button>
+            <button class="btn-qr-chip" data-qr="ILINK_COMLAB">
+                <span>COMLAB 1 (E107)</span>
+                <small>North Wing (90°)</small>
+            </button>
+            <button class="btn-qr-chip" data-qr="ILINK_CLINIC">
+                <span>School Clinic (C106)</span>
+                <small>Bottom Wing (0°)</small>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================
+     MODAL 2: ADMIN VISUAL NODE EDITOR
+     ==================================================== -->
+<div id="modal-admin-editor" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div class="modal-title">
+                <i class="fa-solid fa-draw-polygon"></i> Admin Node Editor
+            </div>
+            <button id="btn-close-admin" class="btn-close-modal">&times;</button>
+        </div>
+
+        <div style="font-size: 12px; color: #cbd5e1; line-height: 1.4;">
+            <p><strong>Edit Mode Active:</strong> You can drag existing nodes on the map to fine-tune their [y, x] positions, or click any open spot on the floor plan to create a new waypoint node.</p>
+        </div>
+
+        <textarea id="admin-export-textarea" readonly placeholder="Click 'Export Graph JSON' to generate updated coordinates..."></textarea>
+
+        <div style="display: flex; gap: 8px;">
+            <button id="btn-export-json" class="btn-action-primary" style="flex: 1; justify-content: center;">
+                <i class="fa-solid fa-code"></i> Export Graph JSON
+            </button>
+            <button id="btn-copy-json" class="btn-action-secondary" style="justify-content: center;">
+                <i class="fa-solid fa-copy"></i> Copy
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Global Toast Notification -->
+<div id="nav-toast" class="nav-toast">
+    <i class="fa-solid fa-circle-check" style="color: var(--primary-cyan);"></i>
+    <span id="toast-message">Notification</span>
+</div>
+
+<!-- Application Logic Scripts -->
+<script src="graph-data.js"></script>
+<script src="ar-scene.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

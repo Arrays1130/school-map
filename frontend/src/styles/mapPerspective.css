@@ -1,0 +1,32 @@
+#leaflet-map .map-perspective-plane {
+    --active-pitch: 0deg;
+    position: absolute;
+    inset: 0;
+    transform-origin: center;
+    transform: perspective(var(--map-depth)) rotateX(var(--active-pitch));
+    transition: transform 480ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+#leaflet-map .map-perspective-plane.is-tilted {
+    --active-pitch: var(--map-pitch);
+}
+
+#leaflet-map .map-perspective-plane,
+#leaflet-map .leaflet-map-pane,
+#leaflet-map .leaflet-marker-pane,
+#leaflet-map .leaflet-marker-icon:has(.route-pin-billboard) {
+    transform-style: preserve-3d;
+}
+
+#leaflet-map .route-pin-billboard {
+    transform-origin: center bottom;
+    transform: rotateX(calc(-1 * var(--active-pitch))) scale(var(--pin-scale, 1));
+    transition: transform 480ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #leaflet-map .map-perspective-plane,
+    #leaflet-map .route-pin-billboard {
+        transition: none;
+    }
+}

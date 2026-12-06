@@ -1,0 +1,29 @@
+# i-Link campus app — Apache hardening (XAMPP AllowOverride All)
+Options -Indexes
+
+# ---------------------------------------------------------------------------
+# Block secrets, source, and tooling from HTTP
+# ---------------------------------------------------------------------------
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)^(\.env|\.env\..*|manage\.py|requirements.*\.txt|pytest\.ini|Dockerfile.*)$">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "(?i)\.(py|pyc|pyo|sql|sqlite3|log|ini|bak|swp)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+RedirectMatch 403 (?i)/\.(git|env|venv|cursor|pytest_cache)(/|$)
+RedirectMatch 403 (?i)/(node_modules|\.venv|venv|database|__pycache__|frontend/node_modules)(/|$)
+RedirectMatch 403 (?i)/(campusnav|campus|routing|frontend/src)(/|$)
+
+# ---------------------------------------------------------------------------
+# Browser security headers (public app/static still load; camera+GPS allowed)
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(self), geolocation=(self), microphone=(), payment=()"
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com; connect-src 'self'; worker-src 'self' blob:"
+</IfModule>

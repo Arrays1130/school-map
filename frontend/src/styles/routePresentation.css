@@ -1,0 +1,131 @@
+#bottom-map-container { display: flex; flex-direction: column; min-height: 0; }
+#map-guidance-row { display: none; flex: none; z-index: 20; }
+.has-route #map-guidance-row { display: block; }
+.map-surface {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  container: map-surface / size;
+}
+.map-presentation-controls {
+  position: absolute;
+  z-index: 510;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid #b9c9d9;
+  border-radius: 12px;
+  background: white;
+  color: #173352;
+  box-shadow: 0 2px 8px #142f481a;
+}
+.map-presentation-controls button {
+  min-height: 40px;
+  min-width: 42px;
+  padding-inline: 9px;
+  font: 700 12px/1.2 var(--font-display),system-ui,sans-serif;
+}
+.route-card-metadata { display: flex; gap: 7px; align-items: center; }
+.has-route .route-card-metadata #transit-floor-badge { margin: 0; padding: 2px 6px; }
+#app-container.has-route .dest-card-info { grid-column: 1 / -1; grid-row: 1; }
+#app-container.has-route .dest-card-avatar { display: none; }
+#app-container.has-route .dest-card-actions { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; display: flex; gap: 6px; }
+#app-container.has-route .yt-btn-got-it, #app-container.has-route .preview-walk { flex: 1; min-height: 44px; font-size: 13px; padding-inline: 6px; }
+.preview-walk { display: none; }
+.has-route .preview-walk { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 13px; border: 1px solid #a9c4dc; background: #f0f6fb; color: #1d4268; font-weight: 700; }
+.has-route .preview-walk[aria-pressed=true] { background: #e0edff; border-color: #729ad0; }
+#app-container:has(.preview-walk[aria-pressed=true]) .yt-btn-got-it,
+#app-container:not(:has(#btn-card-got-it[data-mode=active], #btn-card-got-it[data-mode=door])) #btn-step-forward,
+#app-container:has(.preview-walk[aria-pressed=true]) #btn-step-forward { display: none; }
+#app-container .route-card-metadata .change-start { flex: none; margin-left: auto; padding: 4px 0 4px 5px; }
+#app-container.has-route .change-start { grid-column: 1 / 3; grid-row: 2; }
+.walker-caption { display: none; }
+.has-route .walker-caption { display: block; position: absolute; bottom: calc(50% + 12px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 2px 6px; border-radius: 5px; background: #fff; color: #12479b; font: 700 10px/1.3 system-ui; }
+#app-container.has-route .nav-toast {
+  bottom: calc(var(--route-card-height, 96px) + 38px + var(--route-actions-height, 44px) + var(--safe-bottom));
+  transform: translate(-50%, 4px);
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#app-container.has-route .nav-toast.show { transform: translate(-50%, 0); }
+#app-container.map-expanded #student-search-bar { isolation: isolate; }
+#app-container.map-expanded #student-search-bar::before {
+  content: ''; position: absolute; inset: -8px -12px -5px; z-index: -1; background: #edf2f6;
+}
+#app-container.map-expanded #category-filter-scroll {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 12px) / 3);
+  /* Match the end gutter to the track gap so the next chip doesn't leave a sliver. */
+  gap: 6px; padding-inline-end: 6px; scroll-padding-inline-end: 6px; scroll-snap-type: x proximity;
+  mask-image: linear-gradient(to right, black calc(100% - 6px), transparent);
+}
+#app-container.map-expanded .yt-cat-chip { min-width: 0; padding-inline: 3px; scroll-snap-align: start; }
+@container map-surface (min-width: 500px) {
+  #app-container.map-expanded #category-filter-scroll { grid-auto-columns: minmax(max-content, 1fr); }
+}
+#btn-map-pitch[aria-pressed=true] { background: #e6f2ff; color: #16569a; }
+#btn-route-overview { border-left: 1px solid #d7e2eb; }
+#app-container:not(.has-route) #btn-route-overview { display: none; }
+#app-container.map-expanded .map-presentation-controls { top: calc(168px + var(--safe-top)); }
+.route-destination-pin { border: 0; pointer-events: none; }
+.route-pin-label {
+  position: absolute;
+  display: block;
+  bottom: 10px;
+  left: 0;
+  transform: translateX(-50%);
+  min-width: 42px;
+  width: max-content;
+  max-width: 144px;
+  padding: 5px 9px;
+  border: 1px solid #c6d4e3;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 10px #0c285631;
+  color: #142e4e;
+  text-align: center;
+  font: 750 11px/1.25 var(--font-display),system-ui,sans-serif;
+  overflow-wrap: anywhere;
+}
+.route-pin-label::after {
+  position: absolute; content: ""; width: 7px; height: 7px;
+  left: calc(50% - 4px); bottom: -5px;
+  transform: rotate(45deg); background: white;
+  border-right: 1px solid #c6d4e3; border-bottom: 1px solid #c6d4e3;
+}
+#app-container.has-route .yt-nav-floating-controls {
+  flex-direction: row; right: 12px; left: auto; gap: 4px;
+  bottom: calc(var(--route-card-height, 96px) + 23px + var(--safe-bottom));
+}
+#app-container.has-route.map-expanded .campus-heading { height: calc(49px + var(--safe-top)); }
+#app-container.has-route.map-expanded .view-mode-button {
+  top: calc(3px + var(--safe-top)); min-height: 40px;
+}
+#app-container.has-route.map-expanded .yt-student-search-bar { top: calc(55px + var(--safe-top)); }
+#app-container.has-route.map-expanded :is(.map-presentation-controls,.yt-place-me,.yt-floor-selector-bar) { top: calc(151px + var(--safe-top)); }
+#app-container.has-route.map-expanded .yt-map-zoom { top: calc(200px + var(--safe-top)); bottom: auto; }
+
+@media (orientation:portrait) {
+  #app-container.has-route.map-expanded .yt-map-zoom { top: auto; bottom: calc(var(--route-card-height,96px) + 72px + var(--safe-bottom)); flex-direction: row; }
+  #app-container.has-route:not(.map-expanded) #top-ar-container {
+    min-height: 0;
+    height: auto;
+    flex: 0 0 clamp(90px, 36%, 300px);
+  }
+}
+@media (orientation:landscape) and (max-height:550px) {
+  #app-container.map-expanded .map-presentation-controls { top: 72px; left: auto; right: 12px; transform: none; }
+  #app-container.has-route.map-expanded .yt-student-search-bar { top: 6px; }
+  #app-container.has-route.map-expanded .view-mode-button { top: 61px; }
+  #app-container.has-route.map-expanded .yt-place-me { top: 110px; }
+  #app-container.has-route.map-expanded .yt-floor-selector-bar { top: 116px; }
+  #app-container.has-route.map-expanded .map-presentation-controls { top: 102px; left: 50%; right: auto; transform: translateX(-50%); }
+  #app-container.has-route.map-expanded .yt-map-zoom { top: auto; bottom: 8px; }
+}
+@container map-surface (max-height:360px) {
+  #app-container:not(.map-expanded) .yt-place-me { top: 8px; left: 64px; right: auto; }
+  #app-container:not(.map-expanded) .map-presentation-controls { top: 8px; right: 8px; left: auto; transform: none; }
+  #app-container:not(.map-expanded) .yt-floor-selector-bar { right: 8px; top: 56px; flex-direction: row; }
+}

@@ -1,0 +1,28 @@
+.arrival-mark { display: block; width: 28px; height: 28px; flex: none; }
+.arrival-icon-badge .arrival-mark { width: 58%; height: 58%; }
+.arrival-ring { opacity: .38; transform-origin: 20px 20px; }
+.arrival-modal-overlay .arrival-icon-badge { animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrival-mark .arrival-tick { stroke-dasharray: 1; animation: arrival-ink .55s ease-out both; }
+  .arrival-mark .arrival-ring { animation: arrival-ripple .85s ease-out both; }
+  .route-primary { position: relative; overflow: hidden; isolation: isolate; }
+  .route-primary:not(:disabled)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 28%, #ffffff26 48%, transparent 68%);
+    animation: route-sheen 1.65s .45s ease-in-out both;
+  }
+}
+@keyframes arrival-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arrival-ripple { from { opacity: .75; transform: scale(.5); } to { opacity: .24; transform: scale(1.16); } }
+@keyframes route-sheen { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+
+.map-route-arrow { pointer-events: none; }
+.map-route-arrow path { fill: none; stroke: #f0f8ff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .map-route-arrow path { animation: guidance-direction 3.8s ease-in-out infinite alternate; }
+}
+@keyframes guidance-direction { from { transform: translateX(-1px); opacity: .72; } to { transform: translateX(1px); opacity: 1; } }

@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i-Link College AR Navigation System</title>
+    <script>
+        if (window.location.port !== "8000" && window.location.protocol.startsWith("http")) {
+            // If opened via raw file or other port, redirect to port 8000
+            if (window.location.port === "" || window.location.port === "80") {
+                // If on port 80, redirect to root which proxies to Django
+                if (window.location.pathname.endsWith("index.html")) {
+                    window.location.replace("/");
+                }
+            } else {
+                window.location.replace("http://" + window.location.hostname + ":8000/");
+            }
+        } else if (window.location.protocol === "file:") {
+            window.location.replace("http://localhost:8000/");
+        }
+    </script>
+</head>
+<body style="background:#020617;color:#38bdf8;font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
+    <div style="text-align:center;">
+        <h2 style="color:#ffffff;">i-Link College AR Navigation System</h2>
+        <p>Loading modern navigation at <a href="http://localhost:8000/" style="color:#38bdf8;text-decoration:none;">http://localhost:8000/</a>...</p>
+    </div>
+</body>
+</html>

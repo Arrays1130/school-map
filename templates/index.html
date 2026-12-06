@@ -1,0 +1,346 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>i-Link Live · Campus Navigation</title>
+    <meta name="theme-color" content="#07111f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Leaflet 1.9.4 -->
+    <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="{% static 'css/liveview.css' %}?v=20261120_appui">
+
+    <!-- Three.js r128 WebGL Engine -->
+    <script src="{% static 'vendor/three/three.min.js' %}"></script>
+    <script>window.THREE || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+
+    <!-- Leaflet JS -->
+    <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+    <script>window.L || document.write('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script>
+
+    <!-- html5-qrcode -->
+    <script src="{% static 'vendor/html5-qrcode/html5-qrcode.min.js' %}"></script>
+    <script>window.Html5Qrcode || document.write('<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"><\/script>')</script>
+</head>
+<body>
+
+<div id="app-container">
+    <!-- ====================================================
+         TOP HALF: LIVE AR CAMERA FEED (~50% Viewport)
+         Exact Match: Clean aisle camera view with floating Blue Disc
+         ==================================================== -->
+    <div id="top-ar-container">
+        <div class="app-brand-chip" aria-hidden="true">
+            <span class="app-brand-mark">i</span>
+            <span class="app-brand-name">i-Link Live</span>
+        </div>
+        <!-- Live rear camera feed -->
+        <video id="camera-feed" autoplay playsinline muted></video>
+        <div class="camera-fallback-bg" id="camera-fallback-bg">
+            <div class="aisle-photo" aria-hidden="true"></div>
+            <div class="aisle-scene" aria-hidden="true">
+                <div class="aisle-ceiling"></div>
+                <div class="aisle-wall aisle-wall-left"></div>
+                <div class="aisle-wall aisle-wall-right"></div>
+                <div class="aisle-floor"></div>
+                <div class="aisle-vignette"></div>
+            </div>
+        </div>
+
+        <!-- Interactive Camera Enable Overlay (appears if camera not active or permission pending) -->
+        <div id="camera-prompt-overlay" class="camera-prompt-overlay">
+            <button id="btn-enable-camera" class="btn-enable-camera" type="button">
+                <i class="fa-solid fa-camera"></i>
+                <span>Turn on camera</span>
+            </button>
+            <div id="camera-insecure-hint" class="camera-insecure-hint" style="display: none;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <div>On phone, open the HTTPS link, accept the certificate once, then allow camera.</div>
+                    <a href="https://192.168.68.55/school%20map/liveview.html" class="link-https-switch">Open HTTPS</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating AR Waypoint (Exact YouTube Short Match) -->
+        <div id="ar-floating-badge">
+            <div class="yt-ar-disc">
+                <i id="ar-waypoint-icon" class="fa-solid fa-arrow-left"></i>
+            </div>
+            <div class="yt-ar-pill">
+                <span class="badge-title" id="ar-badge-dest-name">ComLab 1</span>
+            </div>
+            <div class="yt-ar-stem"></div>
+        </div>
+
+        <!-- Live Step Direction Banner floating subtly on top of camera -->
+        <div class="yt-live-turn-card" id="yt-live-turn-card">
+            <div class="turn-card-icon" id="turn-card-icon"><i class="fa-solid fa-arrow-up"></i></div>
+            <div class="turn-card-text">
+                <div class="turn-main-instruction" id="turn-main-instruction">Walk straight along hallway</div>
+                <div class="turn-sub-instruction" id="turn-sub-instruction">
+                    <span class="turn-dist-pill" id="turn-dist-pill">104 m</span>
+                    <span id="turn-sub-detail">• 1 min walk</span>
+                </div>
+            </div>
+            <div class="turn-card-status">
+                <span class="live-dot-pulse"></span>
+                <span class="live-status-text">LIVE</span>
+            </div>
+        </div>
+
+        <!-- Subtle Camera Switch & QR Buttons (Top Right & Left) -->
+        <button id="btn-toggle-camera" class="yt-cam-pill" title="Toggle Camera Feed">
+            <i id="cam-status-icon" class="fa-solid fa-video"></i>
+        </button>
+
+        <!-- Hidden desktop heading slider fallback -->
+        <input type="range" id="desktop-heading-slider" min="0" max="360" value="0" style="display: none;">
+        <span id="compass-heading-text" style="display: none;">0° N</span>
+    </div>
+
+    <!-- ====================================================
+         BOTTOM HALF: 2D INDOOR FLOOR PLAN (~50% Viewport)
+         Exact Match: Clean light map, dotted route, blue puck, "Got it" card
+         ==================================================== -->
+    <div id="bottom-map-container">
+        <!-- Top Blue Capsule Banner (Appears when map is expanded / phone tilted down) -->
+        <div class="yt-top-tilt-banner" id="gmap-top-tilt-banner">
+            <div class="tilt-icon-box"><i id="gmap-tilt-icon" class="fa-solid fa-arrow-left"></i></div>
+            <span id="gmap-tilt-dest-text">to ComLab 1</span>
+        </div>
+
+        <!-- Student-Friendly Search & Quick-Picks Bar (Floats on Map) -->
+        <div class="yt-student-search-bar" id="student-search-bar">
+            <div class="yt-search-pill" id="btn-open-search">
+                <i class="fa-solid fa-magnifying-glass search-mag-icon"></i>
+                <span id="search-pill-label">Find a room</span>
+                <i class="fa-solid fa-microphone search-mic-icon"></i>
+            </div>
+
+            <!-- Category Filter Pills (Classrooms, Labs, Offices, Restrooms, Safety Areas) -->
+            <div class="yt-category-scroll" id="category-filter-scroll">
+                <button class="yt-cat-chip active" data-category="all"><i class="fa-solid fa-layer-group"></i> All</button>
+                <button class="yt-cat-chip" data-category="classrooms"><i class="fa-solid fa-chalkboard-user"></i> Classrooms</button>
+                <button class="yt-cat-chip" data-category="labs"><i class="fa-solid fa-flask-vial"></i> Labs</button>
+                <button class="yt-cat-chip" data-category="offices"><i class="fa-solid fa-briefcase"></i> Offices</button>
+                <button class="yt-cat-chip" data-category="restrooms"><i class="fa-solid fa-restroom"></i> Restrooms</button>
+                <button class="yt-cat-chip" data-category="safety"><i class="fa-solid fa-shield-halved"></i> Safety Areas</button>
+            </div>
+        </div>
+
+        <!-- Leaflet Map Container -->
+        <div id="leaflet-map"></div>
+
+        <!-- Google Maps-Style Vertical Floor Level Selector (1F, 2F, 3F) -->
+        <button id="btn-place-me" class="yt-place-me" type="button" title="Location mula sa Google Maps">
+            <i class="fa-solid fa-location-crosshairs"></i> I'm here
+        </button>
+        <div id="gps-live-pill" class="gps-live-pill" hidden>
+            <span class="gps-live-dot"></span> GPS live
+        </div>
+        <div id="floor-banner" class="floor-banner" hidden></div>
+        <div class="yt-floor-selector-bar" id="floor-selector-bar">
+            <button class="yt-floor-btn" data-floor="3" title="3rd Floor (JPDD)">3F</button>
+            <button class="yt-floor-btn" data-floor="2" title="2nd Floor (JPDD)">2F</button>
+            <button class="yt-floor-btn active" data-floor="1" title="1st Floor (Ground)">1F</button>
+        </div>
+
+        <!-- Hidden selectors for compatibility -->
+        <select id="select-dest-room" style="display: none;"></select>
+        <select id="select-start-room" style="display: none;"></select>
+
+        <!-- Signature Bottom Floating Card (Matches Video: "[Icon] Pizza | Got it") -->
+        <div class="yt-bottom-dest-card" id="bottom-dest-card">
+            <div class="sheet-drag-handle"></div>
+            <div class="dest-card-avatar" id="bottom-card-avatar">
+                <span id="dest-card-emoji">💻</span>
+            </div>
+            <div class="dest-card-info">
+                <div class="dest-card-title" id="bottom-card-dest-title">ComLab 1</div>
+                <div class="dest-card-sub" id="bottom-card-dest-sub">104 m away</div>
+            </div>
+            <div class="dest-card-actions">
+                <button class="yt-btn-got-it" id="btn-card-got-it" data-mode="start">Got it</button>
+                <button class="yt-btn-end-route" id="btn-card-end-route" title="End Route"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <!-- Real-Time Interactive Navigation Controls (Walk, Auto, Voice) -->
+        <div class="yt-nav-floating-controls">
+            <button id="btn-step-forward" class="yt-nav-btn" title="Take One Step Forward">
+                <i class="fa-solid fa-person-walking"></i> Step ▶
+            </button>
+            <button id="btn-auto-walk" class="yt-nav-btn yt-btn-auto" title="Start Real-time Walking Simulation">
+                <i class="fa-solid fa-play"></i> Auto-Walk
+            </button>
+            <button id="btn-toggle-voice" class="yt-nav-btn yt-btn-voice" title="Toggle Voice Guidance">
+                <i id="voice-icon" class="fa-solid fa-volume-high"></i> Voice
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================
+     STUDENT DESTINATION SEARCH MODAL (Instant Live Search)
+     ==================================================== -->
+<div id="modal-destination-picker" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div class="modal-title">
+                <i class="fa-solid fa-location-dot" style="color: #1a73e8;"></i> Where to?
+            </div>
+            <button id="btn-close-picker" class="btn-close-modal">&times;</button>
+        </div>
+
+        <!-- Instant Filter Search Input -->
+        <div class="modal-search-wrapper">
+            <i class="fa-solid fa-magnifying-glass modal-search-icon"></i>
+            <input type="text" id="dest-search-input" class="modal-search-input" placeholder="Type room code or office name (e.g. E107, Clinic)..." autocomplete="off">
+        </div>
+
+        <!-- Quick Pick Shortcut Pills -->
+        <div class="dest-quick-picks">
+            <span class="quick-picks-label">Frequent:</span>
+            <button class="quick-pick-chip" data-id="comlab_1">💻 ComLab 1</button>
+            <button class="quick-pick-chip" data-id="school_clinic_c106">🏥 Clinic</button>
+            <button class="quick-pick-chip" data-id="college_library">📚 Library</button>
+            <button class="quick-pick-chip" data-id="school_canteen">☕ Canteen</button>
+            <button class="quick-pick-chip" data-id="field_safety">🛡️ Field</button>
+        </div>
+
+        <!-- Destination List -->
+        <div id="destination-list-container" class="dest-picker-list">
+            <!-- Dynamically populated by app.js -->
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================
+     MODAL: QR CODE SPATIAL RELOCALIZATION
+     ==================================================== -->
+<div id="modal-qr-scanner" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div class="modal-title">
+                <i class="fa-solid fa-qrcode" style="color: #1a73e8;"></i> Where are you?
+            </div>
+            <button id="btn-close-qr" class="btn-close-modal">&times;</button>
+        </div>
+        <div id="qr-reader" class="qr-scanner-box"></div>
+        <div style="font-size: 11px; color: #64748b; text-align: center;">
+            I-scan ang QR sa pader, o i-tap ang sulok na kinatatayuan mo. Doon magsisimula ang ruta.
+        </div>
+        <div class="qr-presets-grid">
+            <button class="btn-qr-chip" data-qr="ILINK_GUARD"><span>Gate</span><small>Guard House</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_STAIRS"><span>Stairs</span><small>Entrance</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_LOBBY"><span>Lobby</span><small>School center</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_STAGE"><span>Stage</span><small>Beside lobby</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_COMLAB"><span>ComLab</span><small>Hall outside E107</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_FINANCE"><span>Cashier</span><small>Outside E111</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_LIBRARY"><span>Library</span><small>Outside the door</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_CLINIC"><span>Clinic</span><small>Outside C106</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_FIELD"><span>Field</span><small>Safety area</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_JPDD"><span>JPDD stairs</span><small>Building stairs</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_WEST"><span>West safety</span><small>Near Zone B</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_SOUTH"><span>South safety</span><small>Bottom pathway</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_HALL_B"><span>Hall B</span><small>Outside B101</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_HALL_A"><span>Hall A</span><small>Outside A105</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_HALL_D"><span>Hall D</span><small>Outside D102</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_HALL_E"><span>Hall E</span><small>Outside E103</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_HALL_C"><span>Hall C</span><small>West end of C</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_HALL_F2"><span>F 2nd floor</span><small>Outside F203</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_HALL_J2"><span>JPDD 2F</span><small>Outside 207</small></button>
+            <button class="btn-qr-chip" data-qr="ILINK_HALL_J3"><span>JPDD 3F</span><small>Outside 307</small></button>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================
+     FULL-SCREEN AUTO CAMERA PERMISSION PROMPT MODAL
+     Automatically prompts user on launch so camera turns on
+     ==================================================== -->
+<div id="modal-camera-permission" class="modal-cam-perm-overlay hidden">
+    <div class="cam-perm-dialog">
+        <div class="cam-perm-icon-box">
+            <div class="cam-perm-sonar"></div>
+            <div class="cam-perm-icon">
+                <i class="fa-solid fa-camera"></i>
+            </div>
+        </div>
+        
+        <h2 class="cam-perm-title">Turn on Camera for AR Live View</h2>
+        <p class="cam-perm-desc">
+            Camera permission is needed to show live floating arrows, turn badges, and floor direction while you walk the campus.
+        </p>
+
+        <div id="perm-insecure-box" class="cam-perm-insecure-alert" style="display: none;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+                <strong>Camera needs HTTPS.</strong>
+                <div>On phone, open the HTTPS link, accept the certificate once, then allow camera.</div>
+                <a href="https://192.168.68.55/school%20map/liveview.html" class="btn-open-secure-https">
+                    <i class="fa-solid fa-lock"></i> Open HTTPS
+                </a>
+            </div>
+        </div>
+
+        <button id="btn-request-camera-perm" class="btn-cam-primary" type="button">
+            <i class="fa-solid fa-camera"></i>
+            <span>Allow Camera</span>
+        </button>
+
+        <button id="btn-skip-camera-fallback" class="btn-cam-secondary" type="button">
+            <span>Use 2D floor plan only</span>
+        </button>
+    </div>
+</div>
+
+<!-- ====================================================
+     FULL-SCREEN BLUE ARRIVAL CONFIRMATION SCREEN (<= 2m)
+     ==================================================== -->
+<div id="modal-arrival-screen" class="arrival-modal-overlay">
+    <div class="arrival-card-container">
+        <div class="arrival-icon-badge">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="arrival-status-text">You've arrived!</div>
+        <div class="arrival-destination-title" id="arrival-dest-name">ComLab 1</div>
+        <button class="btn-arrival-finish" id="btn-finish-arrival">Done</button>
+    </div>
+</div>
+
+<!-- Global Toast Notification -->
+<div id="nav-toast" class="nav-toast">
+    <i class="fa-solid fa-circle-check" style="color: #1a73e8;"></i>
+    <span id="toast-message">Notification</span>
+</div>
+
+<!-- Static URL Definition for Scripts -->
+<script>
+    const DJANGO_STATIC_URL = "{% static '' %}";
+</script>
+
+<!-- Preloaded Campus JSON from PostgreSQL -->
+{{ campus_data|json_script:"django-campus-data" }}
+
+<!-- Application Logic Scripts -->
+<script src="{% static 'js/graph-data.js' %}?v=20261120_appui"></script>
+<script src="{% static 'js/ar-scene.js' %}?v=20261120_appui"></script>
+<script src="{% static 'js/liveview-app.js' %}?v=20261124_qr"></script>
+
+<p class="demo-hint">Google Maps Live View style · tap <b>Got it</b> · Step / walk · click map to lay flat</p>
+
+</body>
+</html>

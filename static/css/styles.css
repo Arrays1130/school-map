@@ -1,0 +1,1066 @@
+/* ========================================================
+   NAvSU - AR Based Navigation System
+   Exact Re-creation of CvSU-CCAT Campus Thesis App
+   ======================================================== */
+
+:root {
+    --navsu-green: #22c55e;
+    --navsu-dark-green: #0a2618;
+    --navsu-forest: #051a10;
+    --navsu-glow: rgba(34, 197, 94, 0.4);
+    --navsu-red: #ef4444;
+    --navsu-card-bg: rgba(7, 30, 20, 0.88);
+    --font-heading: 'Georgia', 'Times New Roman', serif;
+    --font-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: var(--font-ui);
+    color: #ffffff;
+}
+
+#navsu-app-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 500px; /* Mobile aspect ratio like in video */
+    margin: 0 auto;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+}
+
+/* Base Screen Styling */
+.navsu-screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    z-index: 10;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.navsu-screen.active {
+    display: flex;
+}
+
+/* Backgrounds */
+.bg-forest-screen {
+    background-image: url('../images/bg_forest.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.bg-dark-funnel {
+    background: radial-gradient(circle at 50% 15%, #0d3822 0%, #04120a 75%, #000000 100%);
+}
+
+/* Top Log Console (visible across screens) */
+.navsu-top-log-console {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    max-width: 250px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8px;
+    color: #4ade80;
+    line-height: 1.25;
+    z-index: 100;
+    pointer-events: none;
+    max-height: 90px;
+    overflow: hidden;
+}
+.log-status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 4px;
+    box-shadow: 0 0 6px #22c55e;
+}
+
+/* ========================================================
+   SCREEN 1: SPLASH / WELCOME SCREEN
+   ======================================================== */
+#screen-welcome {
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 24px 36px;
+}
+
+.welcome-center-radar {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 2px solid #22c55e;
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.5), inset 0 0 15px rgba(34, 197, 94, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+}
+.welcome-radar-ring {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 1px dashed rgba(34, 197, 94, 0.6);
+}
+.welcome-radar-arrow {
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-bottom: 34px solid #22c55e;
+    filter: drop-shadow(0 0 8px #22c55e);
+    animation: radarPulse 2s infinite ease-in-out;
+}
+.welcome-radar-dot {
+    position: absolute;
+    top: 25px;
+    right: 28px;
+    width: 5px;
+    height: 5px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #22c55e;
+}
+@keyframes radarPulse {
+    0% { transform: scale(1); filter: drop-shadow(0 0 6px #22c55e); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 14px #4ade80); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 6px #22c55e); }
+}
+
+.welcome-brand-group {
+    text-align: center;
+    margin-top: 20px;
+}
+.navsu-main-logo {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+.navsu-logo-v {
+    color: #4ade80;
+    font-weight: 900;
+}
+.navsu-main-subtitle {
+    font-size: 15px;
+    font-weight: 500;
+    color: #86efac;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+/* Important Notes Card */
+.navsu-notes-card {
+    width: 100%;
+    background: rgba(5, 26, 16, 0.88);
+    border: 1.5px solid #22c55e;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(34, 197, 94, 0.25);
+    margin-top: auto;
+    margin-bottom: 24px;
+}
+.navsu-notes-title {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+.navsu-notes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.navsu-notes-list li {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.35;
+    position: relative;
+    padding-left: 18px;
+}
+.navsu-notes-list li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    top: -1px;
+    color: #4ade80;
+    font-size: 16px;
+}
+
+/* Explore Now Button */
+.btn-navsu-explore {
+    width: 220px;
+    height: 52px;
+    border-radius: 26px;
+    border: none;
+    background: linear-gradient(180deg, #84cc16 0%, #65a30d 45%, #4d7c0f 100%);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(132, 204, 22, 0.5);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, filter 0.15s;
+}
+.btn-navsu-explore::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 20px;
+    width: 26px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+}
+.btn-navsu-explore:active {
+    transform: scale(0.96);
+    filter: brightness(1.1);
+}
+
+/* ========================================================
+   SCREEN 2: 3-STEP ONBOARDING TUTORIAL
+   ======================================================== */
+#screen-tutorial {
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 24px 30px;
+    text-align: center;
+}
+
+.tutorial-illustration-card {
+    width: 260px;
+    height: 260px;
+    border-radius: 24px;
+    border: 2px solid #22c55e;
+    background: rgba(5, 26, 16, 0.85);
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+    overflow: hidden;
+}
+.tutorial-illustration-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tutorial-tag-pill {
+    margin-top: 24px;
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid #22c55e;
+    color: #4ade80;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 16px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+}
+
+.tutorial-text-block {
+    margin: 16px 0;
+    max-width: 320px;
+}
+.tutorial-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+.tutorial-desc {
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.tutorial-pagination-dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.25s;
+}
+.p-dot.active {
+    width: 30px;
+    border-radius: 5px;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+.btn-tutorial-next {
+    width: 100%;
+    max-width: 280px;
+    height: 48px;
+    background: #00c853;
+    border: none;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(0, 200, 83, 0.4);
+    transition: transform 0.15s;
+}
+.btn-tutorial-next:active {
+    transform: scale(0.97);
+}
+
+/* ========================================================
+   SCREEN 3: CHOOSE DESTINATION (CATEGORIES)
+   ======================================================== */
+#screen-categories {
+    padding: 24px 20px 20px;
+}
+
+.navsu-screen-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.header-compass-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4ade80;
+    font-size: 16px;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+}
+.header-titles {
+    flex: 1;
+}
+.header-main-title {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+}
+.header-sub-count {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+/* Search Bar */
+.navsu-search-pill {
+    width: 100%;
+    height: 44px;
+    background: #ffffff;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.navsu-search-pill input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #1e293b;
+    font-style: italic;
+}
+.navsu-search-pill i {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+/* White Container Card */
+.navsu-content-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px 16px;
+    color: #0f172a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    min-height: 480px;
+}
+.content-section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 16px;
+}
+
+/* Category Grid */
+.cat-all-wide-btn {
+    width: 100%;
+    height: 90px;
+    background: #22c55e;
+    border-radius: 14px;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    gap: 8px;
+    cursor: pointer;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+    transition: transform 0.15s;
+}
+.cat-all-wide-btn i {
+    font-size: 26px;
+    color: #ef4444; /* red icon like video */
+}
+.cat-all-wide-btn:active {
+    transform: scale(0.98);
+}
+
+.categories-2x2-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.cat-grid-card {
+    height: 100px;
+    background: #262626;
+    border-radius: 14px;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s;
+}
+.cat-grid-card i {
+    font-size: 24px;
+}
+.cat-grid-card:active {
+    transform: scale(0.97);
+}
+
+/* ========================================================
+   SCREEN 4: DESTINATIONS LIST (OFFICES / PLACES)
+   ======================================================== */
+#screen-destinations-list {
+    padding: 24px 20px 20px;
+}
+
+.btn-header-back {
+    background: #ffffff;
+    color: #1e293b;
+    border: none;
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.destinations-photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding-bottom: 10px;
+}
+
+.dest-photo-card {
+    position: relative;
+    height: 110px;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s, border-color 0.15s;
+}
+.dest-photo-card:active {
+    transform: scale(0.96);
+    border-color: #22c55e;
+}
+.dest-photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.dest-card-glass-pill {
+    position: absolute;
+    bottom: 6px;
+    left: 8px;
+    right: 8px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1.5px solid #22c55e;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0f172a;
+    padding: 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================================
+   SCREEN 5: STABILIZING AR MODAL (LOCALIZATION)
+   ======================================================== */
+#modal-stabilizing {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+}
+#modal-stabilizing.active {
+    display: flex;
+}
+
+.stabilizing-dialog-card {
+    width: 240px;
+    background: #082816;
+    border: 2px solid #22c55e;
+    border-radius: 20px;
+    padding: 26px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.4);
+}
+.stabilizing-diamond-icon {
+    width: 60px;
+    height: 60px;
+    border: 3px solid #22c55e;
+    transform: rotate(45deg);
+    position: relative;
+    margin-bottom: 24px;
+    animation: diamondSpin 4s infinite linear;
+    box-shadow: 0 0 15px #22c55e;
+}
+.stabilizing-diamond-inner {
+    position: absolute;
+    inset: 8px;
+    border: 2px solid #4ade80;
+}
+@keyframes diamondSpin {
+    0% { transform: rotate(45deg); }
+    100% { transform: rotate(405deg); }
+}
+
+.stabilizing-timer-text {
+    font-size: 14px;
+    font-style: italic;
+    color: #ffffff;
+    font-weight: 600;
+}
+.stabilizing-gps-acc {
+    font-size: 13px;
+    font-style: italic;
+    color: #cbd5e1;
+    margin-top: 4px;
+    margin-bottom: 22px;
+}
+.btn-stabilizing-back {
+    background: #ffffff;
+    color: #0f172a;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 24px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ========================================================
+   SCREEN 6: REAL-TIME AR CAMERA NAVIGATION (MAIN TIKTOK VIEW)
+   ======================================================== */
+#screen-ar-camera {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    display: none;
+    overflow: hidden;
+}
+#screen-ar-camera.active {
+    display: block;
+}
+
+#camera-video-feed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Fallback Walkway Background when camera is not running */
+.simulated-walkway-bg {
+    position: absolute;
+    inset: 0;
+    background-color: #0b1320;
+    background-image: 
+        radial-gradient(ellipse at 50% 50%, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.95) 100%),
+        url('../images/bg_forest.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: 1;
+    display: none;
+}
+
+/* 4 HUD Corner Framing Brackets */
+.hud-corner-bracket {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-color: #22c55e;
+    border-style: solid;
+    pointer-events: none;
+    z-index: 20;
+    filter: drop-shadow(0 0 6px #22c55e);
+}
+.corner-top-left {
+    top: 24px;
+    left: 20px;
+    border-width: 4px 0 0 4px;
+}
+.corner-top-right {
+    top: 24px;
+    right: 20px;
+    border-width: 4px 4px 0 0;
+}
+.corner-bottom-left {
+    bottom: 84px;
+    left: 20px;
+    border-width: 0 0 4px 4px;
+}
+.corner-bottom-right {
+    bottom: 84px;
+    right: 20px;
+    border-width: 0 4px 4px 0;
+}
+
+/* Top Center Glass Pill Destination Badge */
+.ar-dest-pill-badge {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid #22c55e;
+    border-radius: 20px;
+    padding: 10px 16px;
+    text-align: center;
+    z-index: 25;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+}
+.ar-pill-dest-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+.ar-pill-dist-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-top: 2px;
+}
+
+/* Top-Right Mini-Map (Square PiP) */
+.ar-minimap-pip-card {
+    position: absolute;
+    top: 100px;
+    right: 18px;
+    width: 105px;
+    height: 105px;
+    border-radius: 8px;
+    border: 1.5px solid #ffffff;
+    overflow: hidden;
+    z-index: 25;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+.ar-minimap-pip-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ar-minimap-user-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #3b82f6;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 8px #3b82f6;
+    animation: userDotPulse 1.2s infinite;
+}
+@keyframes userDotPulse {
+    0% { transform: translate(-50%, -50%) scale(0.9); }
+    50% { transform: translate(-50%, -50%) scale(1.3); }
+    100% { transform: translate(-50%, -50%) scale(0.9); }
+}
+
+/* Three.js / WebGL Canvas for 3D Red Chevrons & 3D Location Pin */
+#ar-webgl-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Big 3D Red Arrival Pin (DOM Fallback / Overlay) */
+#ar-arrival-3d-pin {
+    position: absolute;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    z-index: 18;
+    pointer-events: none;
+    transition: transform 0.2s;
+}
+.arrival-pin-head {
+    width: 60px;
+    height: 60px;
+    background: #ef4444;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.8);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.arrival-pin-head::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+}
+
+/* Bottom Navigation Action Bar (Exit, Map, Information) */
+.navsu-bottom-actions-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: #000000;
+    display: flex;
+    padding: 8px 12px;
+    gap: 8px;
+    z-index: 30;
+}
+.btn-navsu-bar {
+    flex: 1;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.15s;
+}
+.btn-navsu-bar:active {
+    transform: scale(0.97);
+}
+
+.btn-navsu-exit {
+    background: #7f1d1d; /* deep red */
+}
+.btn-navsu-exit:hover {
+    background: #991b1b;
+}
+
+.btn-navsu-map {
+    background: #374151; /* grey */
+}
+.btn-navsu-map:hover {
+    background: #4b5563;
+}
+
+.btn-navsu-info {
+    background: #15803d; /* green */
+}
+.btn-navsu-info:hover {
+    background: #16a34a;
+}
+
+/* Modals (Information & Map) */
+.navsu-sheet-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    z-index: 60;
+}
+.navsu-sheet-modal.active {
+    display: flex;
+}
+.sheet-modal-body {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px 20px 0 0;
+    padding: 24px 20px 30px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.sheet-close-btn {
+    float: right;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Fullscreen Map Modal */
+#modal-fullscreen-map .sheet-modal-body {
+    height: 85vh;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+#modal-map-view {
+    width: 100%;
+    flex: 1;
+}
+
+/* Floating Simulator Box (for laptop/demo testing) */
+#floating-simulator-panel {
+    position: absolute;
+    bottom: 74px;
+    left: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid #22c55e;
+    border-radius: 12px;
+    padding: 10px 14px;
+    z-index: 35;
+    display: none;
+}
+.sim-ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+.btn-sim-action {
+    background: #22c55e;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+
+/* ========================================================
+   FLOOR LEVEL & STAIRS GUIDANCE STYLES (FEATURE #2 & #3)
+   ======================================================== */
+.floor-selector-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+.floor-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+.floor-btn.active, .floor-btn:hover {
+    background: #22c55e;
+    color: #ffffff;
+    border-color: #22c55e;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.35);
+}
+
+/* Floor Badge on Photo Cards */
+.card-floor-tag {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    color: #4ade80;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+/* AR Floor & Stairs Guidance Banner */
+.ar-floor-guidance-card {
+    position: absolute;
+    top: 86px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid #38bdf8;
+    border-radius: 16px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 25;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+    animation: stairsGlow 1.5s infinite alternate;
+}
+@keyframes stairsGlow {
+    from { box-shadow: 0 0 10px rgba(56, 189, 248, 0.3); }
+    to { box-shadow: 0 0 22px rgba(56, 189, 248, 0.7); }
+}
+.stairs-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #0284c7;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* Top Left AR Quick Controls (Speaker & Language) */
+.ar-top-left-controls {
+    position: absolute;
+    top: 24px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 28;
+}
+.ar-control-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    border: 1px solid #22c55e;
+    color: #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.ar-control-pill {
+    padding: 6px 12px;
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    border: 1px solid #22c55e;
+    color: #4ade80;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}

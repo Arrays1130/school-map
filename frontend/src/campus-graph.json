@@ -1,0 +1,2784 @@
+{
+  "walking": {
+    "pixelsToMeters": 0.161,
+    "metersPerMinute": 72,
+    "calibrationStorageKey": "ilink_gate_comlab_meters"
+  },
+  "nodes": [
+    {
+      "id": "guard_house",
+      "name": "Guard House",
+      "code": "GATE",
+      "zone": "F",
+      "floor": 1,
+      "type": "checkpoint",
+      "category": "offices",
+      "x": 891,
+      "y": 43,
+      "qrCode": "ILINK_GUARD",
+      "initialHeading": 0
+    },
+    {
+      "id": "exit_gate",
+      "name": "Campus Exit",
+      "code": "EXIT",
+      "zone": "F",
+      "floor": 1,
+      "type": "checkpoint",
+      "category": "safety",
+      "x": 773,
+      "y": 45
+    },
+    {
+      "id": "school_lobby",
+      "name": "School Lobby",
+      "code": "LOBBY",
+      "zone": "E",
+      "floor": 1,
+      "type": "checkpoint",
+      "category": "safety",
+      "x": 576,
+      "y": 214,
+      "qrCode": "ILINK_LOBBY",
+      "initialHeading": 270
+    },
+    {
+      "id": "stage",
+      "name": "School Stage",
+      "code": "STAGE",
+      "zone": "E",
+      "floor": 1,
+      "type": "checkpoint",
+      "category": "safety",
+      "x": 441,
+      "y": 214,
+      "qrCode": "ILINK_STAGE",
+      "initialHeading": 270
+    },
+    {
+      "id": "school_canteen",
+      "name": "School Canteen",
+      "code": "CANTEEN",
+      "zone": "E",
+      "floor": 1,
+      "type": "checkpoint",
+      "category": "offices",
+      "x": 386,
+      "y": 214
+    },
+    {
+      "id": "field_safety",
+      "name": "Field Safety Area",
+      "code": "SAFETY-FIELD",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "checkpoint",
+      "category": "safety",
+      "x": 776,
+      "y": 198,
+      "qrCode": "ILINK_FIELD",
+      "initialHeading": 270
+    },
+    {
+      "id": "west_safety",
+      "name": "West Safety Area",
+      "code": "SAFETY-WEST",
+      "zone": "B",
+      "floor": 1,
+      "type": "checkpoint",
+      "category": "safety",
+      "x": 61,
+      "y": 177,
+      "qrCode": "ILINK_WEST"
+    },
+    {
+      "id": "south_safety",
+      "name": "South Safety Area",
+      "code": "SAFETY-SOUTH",
+      "zone": "C",
+      "floor": 1,
+      "type": "checkpoint",
+      "category": "safety",
+      "x": 542,
+      "y": 28,
+      "qrCode": "ILINK_SOUTH"
+    },
+    {
+      "id": "entry_stairs",
+      "name": "Entrance Stairs",
+      "code": "STAIRS",
+      "zone": "F",
+      "floor": 1,
+      "type": "stairs",
+      "category": "offices",
+      "x": 928,
+      "y": 128,
+      "qrCode": "ILINK_STAIRS"
+    },
+    {
+      "id": "jpdd_stairs",
+      "name": "JPDD Stairs",
+      "code": "JPDD-STAIRS",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "stairs",
+      "category": "offices",
+      "x": 843,
+      "y": 356,
+      "qrCode": "ILINK_JPDD"
+    },
+    {
+      "id": "b104",
+      "name": "JHS Classroom B104",
+      "code": "B104",
+      "zone": "B",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 108,
+      "y": 361
+    },
+    {
+      "id": "b103",
+      "name": "JHS Classroom B103",
+      "code": "B103",
+      "zone": "B",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 152,
+      "y": 361
+    },
+    {
+      "id": "b102",
+      "name": "JHS Classroom B102",
+      "code": "B102",
+      "zone": "B",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 196,
+      "y": 361
+    },
+    {
+      "id": "b101",
+      "name": "JHS Classroom B101",
+      "code": "B101",
+      "zone": "B",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 240,
+      "y": 361
+    },
+    {
+      "id": "restroom_b_m",
+      "name": "Restroom Male (Zone B)",
+      "code": "CR-B-M",
+      "zone": "B",
+      "floor": 1,
+      "type": "room",
+      "category": "restrooms",
+      "x": 278,
+      "y": 370
+    },
+    {
+      "id": "restroom_b_f",
+      "name": "Restroom Female (Zone B)",
+      "code": "CR-B-F",
+      "zone": "B",
+      "floor": 1,
+      "type": "room",
+      "category": "restrooms",
+      "x": 288,
+      "y": 349
+    },
+    {
+      "id": "b105",
+      "name": "HS Faculty Room (B105)",
+      "code": "B105",
+      "zone": "B",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 108,
+      "y": 300
+    },
+    {
+      "id": "b106",
+      "name": "HS Principal Office (B106)",
+      "code": "B106",
+      "zone": "B",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 108,
+      "y": 263
+    },
+    {
+      "id": "b107",
+      "name": "Classroom B107",
+      "code": "B107",
+      "zone": "B",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 108,
+      "y": 223
+    },
+    {
+      "id": "carpentry",
+      "name": "Carpentry Shop",
+      "code": "CARPENTRY",
+      "zone": "A",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 340,
+      "y": 370
+    },
+    {
+      "id": "chemistry_lab",
+      "name": "Chemistry Lab",
+      "code": "CHEM-LAB",
+      "zone": "A",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 392,
+      "y": 368
+    },
+    {
+      "id": "science_lab_a108",
+      "name": "Science Lab (A108)",
+      "code": "A108",
+      "zone": "A",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 384,
+      "y": 347
+    },
+    {
+      "id": "a107",
+      "name": "Classroom A107",
+      "code": "A107",
+      "zone": "A",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 429,
+      "y": 344
+    },
+    {
+      "id": "a106",
+      "name": "Classroom A106",
+      "code": "A106",
+      "zone": "A",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 454,
+      "y": 347
+    },
+    {
+      "id": "a105",
+      "name": "Classroom A105",
+      "code": "A105",
+      "zone": "A",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 479,
+      "y": 347
+    },
+    {
+      "id": "a104",
+      "name": "Classroom A104",
+      "code": "A104",
+      "zone": "A",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 514,
+      "y": 347
+    },
+    {
+      "id": "a103",
+      "name": "Classroom A103",
+      "code": "A103",
+      "zone": "A",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 549,
+      "y": 347
+    },
+    {
+      "id": "a102",
+      "name": "Classroom A102",
+      "code": "A102",
+      "zone": "A",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 583,
+      "y": 347
+    },
+    {
+      "id": "jpdd_309",
+      "name": "JPDD 309",
+      "code": "JPDD 309",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "classrooms",
+      "x": 683,
+      "y": 376
+    },
+    {
+      "id": "jpdd_308",
+      "name": "JPDD 308",
+      "code": "JPDD 308",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "classrooms",
+      "x": 723,
+      "y": 376
+    },
+    {
+      "id": "jpdd_307",
+      "name": "JPDD 307",
+      "code": "JPDD 307",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "classrooms",
+      "x": 765,
+      "y": 376
+    },
+    {
+      "id": "jpdd_306",
+      "name": "JPDD 306",
+      "code": "JPDD 306",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "classrooms",
+      "x": 808,
+      "y": 376
+    },
+    {
+      "id": "jpdd_209",
+      "name": "JPDD 209",
+      "code": "JPDD 209",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 683,
+      "y": 355
+    },
+    {
+      "id": "jpdd_208",
+      "name": "JPDD 208",
+      "code": "JPDD 208",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 723,
+      "y": 355
+    },
+    {
+      "id": "jpdd_207",
+      "name": "JPDD 207",
+      "code": "JPDD 207",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 765,
+      "y": 355
+    },
+    {
+      "id": "jpdd_206",
+      "name": "JPDD 206",
+      "code": "JPDD 206",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 808,
+      "y": 355
+    },
+    {
+      "id": "jpdd_109",
+      "name": "JPDD 109",
+      "code": "JPDD 109",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 683,
+      "y": 333
+    },
+    {
+      "id": "jpdd_108",
+      "name": "JPDD 108",
+      "code": "JPDD 108",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 723,
+      "y": 333
+    },
+    {
+      "id": "jpdd_107",
+      "name": "JPDD 107",
+      "code": "JPDD 107",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 765,
+      "y": 333
+    },
+    {
+      "id": "jpdd_106",
+      "name": "JPDD 106",
+      "code": "JPDD 106",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 808,
+      "y": 333
+    },
+    {
+      "id": "jpdd_it",
+      "name": "JPDD IT Room",
+      "code": "IT ROOM",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 861,
+      "y": 368
+    },
+    {
+      "id": "restroom_jpdd",
+      "name": "Restroom JPDD",
+      "code": "CR-J",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "restrooms",
+      "x": 883,
+      "y": 362
+    },
+    {
+      "id": "hrmt_lab",
+      "name": "HRMT Training Laboratory (E106)",
+      "code": "E106",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 460,
+      "y": 286
+    },
+    {
+      "id": "comlab_1",
+      "name": "Computer Laboratory 1 (E107)",
+      "code": "E107",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 511,
+      "y": 286
+    },
+    {
+      "id": "comlab_2",
+      "name": "Computer Laboratory 2 (E108)",
+      "code": "E108",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 558,
+      "y": 286
+    },
+    {
+      "id": "security_lab",
+      "name": "Security Lab (E109)",
+      "code": "E109",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 605,
+      "y": 286
+    },
+    {
+      "id": "rotc_office",
+      "name": "ROTC Office (E110)",
+      "code": "E110",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 646,
+      "y": 288
+    },
+    {
+      "id": "business_office",
+      "name": "Business Office / Cashier (E111)",
+      "code": "E111",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 688,
+      "y": 262
+    },
+    {
+      "id": "hs_library_d",
+      "name": "High School Library (D101)",
+      "code": "D101",
+      "zone": "D",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 219,
+      "y": 217
+    },
+    {
+      "id": "d102",
+      "name": "Classroom D102",
+      "code": "D102",
+      "zone": "D",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 268,
+      "y": 217
+    },
+    {
+      "id": "d103",
+      "name": "Classroom D103",
+      "code": "D103",
+      "zone": "D",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 316,
+      "y": 217
+    },
+    {
+      "id": "d104",
+      "name": "Classroom D104",
+      "code": "D104",
+      "zone": "D",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 219,
+      "y": 165
+    },
+    {
+      "id": "d105",
+      "name": "Classroom D105",
+      "code": "D105",
+      "zone": "D",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 268,
+      "y": 165
+    },
+    {
+      "id": "d106",
+      "name": "Classroom D106",
+      "code": "D106",
+      "zone": "D",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 316,
+      "y": 165
+    },
+    {
+      "id": "d107",
+      "name": "Classroom D107",
+      "code": "D107",
+      "zone": "D",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 364,
+      "y": 165
+    },
+    {
+      "id": "d108",
+      "name": "Classroom D108",
+      "code": "D108",
+      "zone": "D",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 412,
+      "y": 165
+    },
+    {
+      "id": "e101",
+      "name": "Classroom E101",
+      "code": "E101",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 467,
+      "y": 124
+    },
+    {
+      "id": "e102",
+      "name": "Classroom E102",
+      "code": "E102",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 505,
+      "y": 128
+    },
+    {
+      "id": "e103",
+      "name": "Classroom E103",
+      "code": "E103",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 555,
+      "y": 128
+    },
+    {
+      "id": "e104",
+      "name": "Classroom E104",
+      "code": "E104",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 604,
+      "y": 128
+    },
+    {
+      "id": "gso_office",
+      "name": "GSO Office (E105)",
+      "code": "E105",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 646,
+      "y": 128
+    },
+    {
+      "id": "extension_e115",
+      "name": "Archive (E115)",
+      "code": "E115",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 460,
+      "y": 93
+    },
+    {
+      "id": "archive_e114",
+      "name": "VPAA Room (E114)",
+      "code": "E114",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 515,
+      "y": 93
+    },
+    {
+      "id": "vpaa_room",
+      "name": "Office (E113)",
+      "code": "E113",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 557,
+      "y": 93
+    },
+    {
+      "id": "faculty_college",
+      "name": "Faculty Room College (E112)",
+      "code": "E112",
+      "zone": "E",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 620,
+      "y": 93
+    },
+    {
+      "id": "automotive_lab_c101",
+      "name": "Automotive Laboratory (C101)",
+      "code": "C101",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 108,
+      "y": 95
+    },
+    {
+      "id": "c102",
+      "name": "P.E. Room (C102)",
+      "code": "C102",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 147,
+      "y": 50
+    },
+    {
+      "id": "c103",
+      "name": "HS TLE Lab (C103)",
+      "code": "C103",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 183,
+      "y": 50
+    },
+    {
+      "id": "c104",
+      "name": "Classroom C104",
+      "code": "C104",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 232,
+      "y": 50
+    },
+    {
+      "id": "c105",
+      "name": "Classroom C105",
+      "code": "C105",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 264,
+      "y": 50
+    },
+    {
+      "id": "school_clinic_c106",
+      "name": "School Clinic (C106)",
+      "code": "C106",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "safety",
+      "x": 297,
+      "y": 50
+    },
+    {
+      "id": "c107",
+      "name": "Classroom C107",
+      "code": "C107",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 329,
+      "y": 50
+    },
+    {
+      "id": "c108",
+      "name": "Classroom C108",
+      "code": "C108",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 368,
+      "y": 50
+    },
+    {
+      "id": "c109",
+      "name": "Driving Area (C109)",
+      "code": "C109",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 397,
+      "y": 50
+    },
+    {
+      "id": "c110",
+      "name": "VDD Office (C110)",
+      "code": "C110",
+      "zone": "C",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 422,
+      "y": 63
+    },
+    {
+      "id": "college_library",
+      "name": "College Library",
+      "code": "LIB-F",
+      "zone": "F",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 711,
+      "y": 91
+    },
+    {
+      "id": "f204",
+      "name": "Classroom F204",
+      "code": "F204",
+      "zone": "F",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 754,
+      "y": 102
+    },
+    {
+      "id": "f203",
+      "name": "Classroom F203",
+      "code": "F203",
+      "zone": "F",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 777,
+      "y": 102
+    },
+    {
+      "id": "osas_office",
+      "name": "OSAS Office (F202)",
+      "code": "F202",
+      "zone": "F",
+      "floor": 2,
+      "type": "room",
+      "category": "offices",
+      "x": 801,
+      "y": 102
+    },
+    {
+      "id": "tech_voc_office",
+      "name": "Tech Voc Office (F201)",
+      "code": "F201",
+      "zone": "F",
+      "floor": 2,
+      "type": "room",
+      "category": "offices",
+      "x": 822,
+      "y": 102
+    },
+    {
+      "id": "f104",
+      "name": "High School and College Guidance (F104)",
+      "code": "F104",
+      "zone": "F",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 702,
+      "y": 74
+    },
+    {
+      "id": "f103",
+      "name": "Classroom F103",
+      "code": "F103",
+      "zone": "F",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 737,
+      "y": 74
+    },
+    {
+      "id": "f102",
+      "name": "Classroom F102",
+      "code": "F102",
+      "zone": "F",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 773,
+      "y": 74
+    },
+    {
+      "id": "f101",
+      "name": "Classroom F101",
+      "code": "F101",
+      "zone": "F",
+      "floor": 1,
+      "type": "room",
+      "category": "classrooms",
+      "x": 808,
+      "y": 74
+    },
+    {
+      "id": "h_b104",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 108,
+      "y": 316
+    },
+    {
+      "id": "h_b103",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 152,
+      "y": 316
+    },
+    {
+      "id": "h_b102",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 196,
+      "y": 316
+    },
+    {
+      "id": "h_b101",
+      "name": "Zone B hallway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 240,
+      "y": 316,
+      "qrCode": "ILINK_HALL_B"
+    },
+    {
+      "id": "h_crb",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 293,
+      "y": 316
+    },
+    {
+      "id": "h_carp",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 340,
+      "y": 316
+    },
+    {
+      "id": "h_chem",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 392,
+      "y": 316
+    },
+    {
+      "id": "h_sci",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 384,
+      "y": 316
+    },
+    {
+      "id": "h_a107",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 429,
+      "y": 316
+    },
+    {
+      "id": "h_a106",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 454,
+      "y": 316
+    },
+    {
+      "id": "h_a105",
+      "name": "Zone A hallway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 479,
+      "y": 316,
+      "qrCode": "ILINK_HALL_A"
+    },
+    {
+      "id": "h_a104",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 514,
+      "y": 316
+    },
+    {
+      "id": "h_a103",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 549,
+      "y": 316
+    },
+    {
+      "id": "h_a102",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 583,
+      "y": 316
+    },
+    {
+      "id": "h_aj",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 635,
+      "y": 316
+    },
+    {
+      "id": "h_j109",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 683,
+      "y": 316
+    },
+    {
+      "id": "h_j108",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 723,
+      "y": 316
+    },
+    {
+      "id": "h_j107",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 765,
+      "y": 316
+    },
+    {
+      "id": "h_j106",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 808,
+      "y": 316
+    },
+    {
+      "id": "h_b105",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 146,
+      "y": 300
+    },
+    {
+      "id": "h_b106",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 146,
+      "y": 263
+    },
+    {
+      "id": "h_b107",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 146,
+      "y": 223
+    },
+    {
+      "id": "h_ws",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 146,
+      "y": 177
+    },
+    {
+      "id": "h_c101",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 146,
+      "y": 95
+    },
+    {
+      "id": "h_cwest",
+      "name": "Zone C hallway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 146,
+      "y": 35,
+      "qrCode": "ILINK_HALL_C"
+    },
+    {
+      "id": "h_d_w",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 166,
+      "y": 191
+    },
+    {
+      "id": "h_d1",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 219,
+      "y": 191
+    },
+    {
+      "id": "h_d2",
+      "name": "Zone D hallway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 268,
+      "y": 191,
+      "qrCode": "ILINK_HALL_D"
+    },
+    {
+      "id": "h_d3",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 316,
+      "y": 191
+    },
+    {
+      "id": "h_d4",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 364,
+      "y": 191
+    },
+    {
+      "id": "h_d5",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 412,
+      "y": 191
+    },
+    {
+      "id": "h_e106",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 460,
+      "y": 260
+    },
+    {
+      "id": "h_e107",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 511,
+      "y": 260,
+      "qrCode": "ILINK_COMLAB"
+    },
+    {
+      "id": "h_e108",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 558,
+      "y": 260
+    },
+    {
+      "id": "h_e109",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 605,
+      "y": 260
+    },
+    {
+      "id": "h_e110",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 646,
+      "y": 260
+    },
+    {
+      "id": "h_fin",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 688,
+      "y": 235,
+      "qrCode": "ILINK_FINANCE"
+    },
+    {
+      "id": "h_e101",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 467,
+      "y": 154
+    },
+    {
+      "id": "h_e102",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 505,
+      "y": 154
+    },
+    {
+      "id": "h_e103",
+      "name": "Zone E hallway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 555,
+      "y": 154,
+      "qrCode": "ILINK_HALL_E"
+    },
+    {
+      "id": "h_e104",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 604,
+      "y": 154
+    },
+    {
+      "id": "h_e105",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 646,
+      "y": 154
+    },
+    {
+      "id": "h_e105s",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 646,
+      "y": 52
+    },
+    {
+      "id": "h_c102",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 147,
+      "y": 35
+    },
+    {
+      "id": "h_c103",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 183,
+      "y": 35
+    },
+    {
+      "id": "h_c104",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 232,
+      "y": 35
+    },
+    {
+      "id": "h_c105",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 264,
+      "y": 35
+    },
+    {
+      "id": "h_clinic",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 297,
+      "y": 35,
+      "qrCode": "ILINK_CLINIC"
+    },
+    {
+      "id": "h_c107",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 329,
+      "y": 35
+    },
+    {
+      "id": "h_c108",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 368,
+      "y": 35
+    },
+    {
+      "id": "h_c109",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 397,
+      "y": 35
+    },
+    {
+      "id": "h_c110",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 422,
+      "y": 35
+    },
+    {
+      "id": "h_e115",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 460,
+      "y": 52
+    },
+    {
+      "id": "h_e114",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 515,
+      "y": 52
+    },
+    {
+      "id": "h_vpaa",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 557,
+      "y": 52
+    },
+    {
+      "id": "h_fac",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 620,
+      "y": 52
+    },
+    {
+      "id": "h_lib",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 711,
+      "y": 52,
+      "qrCode": "ILINK_LIBRARY"
+    },
+    {
+      "id": "h_f104",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 702,
+      "y": 52
+    },
+    {
+      "id": "h_f103",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 737,
+      "y": 52
+    },
+    {
+      "id": "h_f102",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 773,
+      "y": 52
+    },
+    {
+      "id": "h_f101",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 808,
+      "y": 52
+    },
+    {
+      "id": "h_f204",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 2,
+      "type": "hallway",
+      "x": 754,
+      "y": 124
+    },
+    {
+      "id": "h_f203",
+      "name": "Building F, 2nd floor",
+      "zone": "PATH",
+      "floor": 2,
+      "type": "hallway",
+      "x": 777,
+      "y": 124,
+      "qrCode": "ILINK_HALL_F2"
+    },
+    {
+      "id": "h_osas",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 2,
+      "type": "hallway",
+      "x": 801,
+      "y": 124
+    },
+    {
+      "id": "h_tech",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 2,
+      "type": "hallway",
+      "x": 822,
+      "y": 124
+    },
+    {
+      "id": "h_j209",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 2,
+      "type": "hallway",
+      "x": 683,
+      "y": 355
+    },
+    {
+      "id": "h_j208",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 2,
+      "type": "hallway",
+      "x": 723,
+      "y": 355
+    },
+    {
+      "id": "h_j207",
+      "name": "JPDD 2nd floor",
+      "zone": "PATH",
+      "floor": 2,
+      "type": "hallway",
+      "x": 765,
+      "y": 355,
+      "qrCode": "ILINK_HALL_J2"
+    },
+    {
+      "id": "h_j206",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 2,
+      "type": "hallway",
+      "x": 808,
+      "y": 355
+    },
+    {
+      "id": "h_j309",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 3,
+      "type": "hallway",
+      "x": 683,
+      "y": 376
+    },
+    {
+      "id": "h_j308",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 3,
+      "type": "hallway",
+      "x": 723,
+      "y": 376
+    },
+    {
+      "id": "h_j307",
+      "name": "JPDD 3rd floor",
+      "zone": "PATH",
+      "floor": 3,
+      "type": "hallway",
+      "x": 765,
+      "y": 376,
+      "qrCode": "ILINK_HALL_J3"
+    },
+    {
+      "id": "h_j306",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 3,
+      "type": "hallway",
+      "x": 808,
+      "y": 376
+    },
+    {
+      "id": "h_sub",
+      "name": "Pathway",
+      "zone": "PATH",
+      "floor": 1,
+      "type": "hallway",
+      "x": 926,
+      "y": 147
+    },
+    {
+      "id": "jpdd_sublobby",
+      "name": "Sub Lobby / Student Entrance",
+      "code": "SUB LOBBY",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "checkpoint",
+      "category": "offices",
+      "x": 883,
+      "y": 132
+    },
+    {
+      "id": "h_side_101",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 197
+    },
+    {
+      "id": "jpdd_101",
+      "name": "MTRLC (JPDD 101)",
+      "code": "JPDD 101",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 878,
+      "y": 197
+    },
+    {
+      "id": "h_side_102",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 209
+    },
+    {
+      "id": "jpdd_102",
+      "name": "MTRLC (JPDD 102)",
+      "code": "JPDD 102",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "labs",
+      "x": 878,
+      "y": 209
+    },
+    {
+      "id": "h_side_103",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 246
+    },
+    {
+      "id": "jpdd_103",
+      "name": "Bookstore (JPDD 103)",
+      "code": "JPDD 103",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 878,
+      "y": 246
+    },
+    {
+      "id": "h_side_104",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 278
+    },
+    {
+      "id": "jpdd_104",
+      "name": "iCARE (JPDD 104)",
+      "code": "JPDD 104",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 878,
+      "y": 278
+    },
+    {
+      "id": "h_side_105",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 300
+    },
+    {
+      "id": "jpdd_105",
+      "name": "iCARE (JPDD 105)",
+      "code": "JPDD 105",
+      "zone": "JPDD",
+      "floor": 1,
+      "type": "room",
+      "category": "offices",
+      "x": 878,
+      "y": 300
+    },
+    {
+      "id": "h_side_201",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 190
+    },
+    {
+      "id": "jpdd_201",
+      "name": "JPDD 201",
+      "code": "JPDD 201",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 878,
+      "y": 190
+    },
+    {
+      "id": "h_side_202",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 206
+    },
+    {
+      "id": "jpdd_202",
+      "name": "JPDD 202",
+      "code": "JPDD 202",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 878,
+      "y": 206
+    },
+    {
+      "id": "h_side_203",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 244
+    },
+    {
+      "id": "jpdd_203",
+      "name": "JPDD 203",
+      "code": "JPDD 203",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 878,
+      "y": 244
+    },
+    {
+      "id": "h_side_204",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 275
+    },
+    {
+      "id": "jpdd_204",
+      "name": "JPDD 204",
+      "code": "JPDD 204",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 878,
+      "y": 275
+    },
+    {
+      "id": "h_side_205",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 302
+    },
+    {
+      "id": "jpdd_205",
+      "name": "JPDD 205",
+      "code": "JPDD 205",
+      "zone": "JPDD",
+      "floor": 2,
+      "type": "room",
+      "category": "classrooms",
+      "x": 878,
+      "y": 302
+    },
+    {
+      "id": "h_side_301",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 177
+    },
+    {
+      "id": "jpdd_301",
+      "name": "JPDD 301",
+      "code": "JPDD 301",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "classrooms",
+      "x": 878,
+      "y": 177
+    },
+    {
+      "id": "h_side_302B",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 205
+    },
+    {
+      "id": "jpdd_302B",
+      "name": "Crim Lab (JPDD 302B)",
+      "code": "JPDD 302B",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "labs",
+      "x": 878,
+      "y": 205
+    },
+    {
+      "id": "h_side_302A",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 215
+    },
+    {
+      "id": "jpdd_302A",
+      "name": "Crim Lab (JPDD 302A)",
+      "code": "JPDD 302A",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "labs",
+      "x": 878,
+      "y": 215
+    },
+    {
+      "id": "h_side_303",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 244
+    },
+    {
+      "id": "jpdd_303",
+      "name": "JPDD 303",
+      "code": "JPDD 303",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "classrooms",
+      "x": 878,
+      "y": 244
+    },
+    {
+      "id": "h_side_304",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 274
+    },
+    {
+      "id": "jpdd_304",
+      "name": "JPDD 304",
+      "code": "JPDD 304",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "classrooms",
+      "x": 878,
+      "y": 274
+    },
+    {
+      "id": "h_side_305",
+      "name": "JPDD corridor",
+      "code": "",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "hallway",
+      "category": "",
+      "x": 858,
+      "y": 302
+    },
+    {
+      "id": "jpdd_305",
+      "name": "JPDD 305",
+      "code": "JPDD 305",
+      "zone": "JPDD",
+      "floor": 3,
+      "type": "room",
+      "category": "classrooms",
+      "x": 878,
+      "y": 302
+    }
+  ],
+  "edges": [
+    [
+      "h_b104",
+      "h_b103"
+    ],
+    [
+      "h_b103",
+      "h_b102"
+    ],
+    [
+      "h_b102",
+      "h_b101"
+    ],
+    [
+      "h_b101",
+      "h_crb"
+    ],
+    [
+      "h_crb",
+      "h_carp"
+    ],
+    [
+      "h_carp",
+      "h_sci"
+    ],
+    [
+      "h_sci",
+      "h_chem"
+    ],
+    [
+      "h_chem",
+      "h_a107"
+    ],
+    [
+      "h_a107",
+      "h_a106"
+    ],
+    [
+      "h_a106",
+      "h_a105"
+    ],
+    [
+      "h_a105",
+      "h_a104"
+    ],
+    [
+      "h_a104",
+      "h_a103"
+    ],
+    [
+      "h_a103",
+      "h_a102"
+    ],
+    [
+      "h_a102",
+      "h_aj"
+    ],
+    [
+      "h_aj",
+      "h_j109"
+    ],
+    [
+      "h_j109",
+      "h_j108"
+    ],
+    [
+      "h_j108",
+      "h_j107"
+    ],
+    [
+      "h_j107",
+      "h_j106"
+    ],
+    [
+      "h_b103",
+      "h_b105"
+    ],
+    [
+      "h_b105",
+      "h_b106"
+    ],
+    [
+      "h_b106",
+      "h_b107"
+    ],
+    [
+      "h_b107",
+      "h_ws"
+    ],
+    [
+      "h_ws",
+      "h_c101"
+    ],
+    [
+      "h_c101",
+      "h_cwest"
+    ],
+    [
+      "h_b107",
+      "h_d_w"
+    ],
+    [
+      "h_d_w",
+      "h_d1"
+    ],
+    [
+      "h_d1",
+      "h_d2"
+    ],
+    [
+      "h_d2",
+      "h_d3"
+    ],
+    [
+      "h_d3",
+      "h_d4"
+    ],
+    [
+      "h_d4",
+      "h_d5"
+    ],
+    [
+      "h_d5",
+      "school_canteen"
+    ],
+    [
+      "school_canteen",
+      "stage"
+    ],
+    [
+      "stage",
+      "school_lobby"
+    ],
+    [
+      "h_e106",
+      "h_e107"
+    ],
+    [
+      "h_e107",
+      "h_e108"
+    ],
+    [
+      "h_e108",
+      "h_e109"
+    ],
+    [
+      "h_e109",
+      "h_e110"
+    ],
+    [
+      "h_aj",
+      "h_e110"
+    ],
+    [
+      "h_e108",
+      "school_lobby"
+    ],
+    [
+      "h_e110",
+      "h_fin"
+    ],
+    [
+      "h_fin",
+      "field_safety"
+    ],
+    [
+      "field_safety",
+      "h_sub"
+    ],
+    [
+      "h_sub",
+      "entry_stairs"
+    ],
+    [
+      "entry_stairs",
+      "guard_house"
+    ],
+    [
+      "school_lobby",
+      "h_fin"
+    ],
+    [
+      "h_e101",
+      "h_e102"
+    ],
+    [
+      "h_e102",
+      "h_e103"
+    ],
+    [
+      "h_e103",
+      "h_e104"
+    ],
+    [
+      "h_e104",
+      "h_e105"
+    ],
+    [
+      "h_e105",
+      "h_e105s"
+    ],
+    [
+      "h_e103",
+      "school_lobby"
+    ],
+    [
+      "h_cwest",
+      "h_c102"
+    ],
+    [
+      "h_c102",
+      "h_c103"
+    ],
+    [
+      "h_c103",
+      "h_c104"
+    ],
+    [
+      "h_c104",
+      "h_c105"
+    ],
+    [
+      "h_c105",
+      "h_clinic"
+    ],
+    [
+      "h_clinic",
+      "h_c107"
+    ],
+    [
+      "h_c107",
+      "h_c108"
+    ],
+    [
+      "h_c108",
+      "h_c109"
+    ],
+    [
+      "h_c109",
+      "h_c110"
+    ],
+    [
+      "h_c110",
+      "h_e115"
+    ],
+    [
+      "h_e115",
+      "h_e114"
+    ],
+    [
+      "h_e114",
+      "h_vpaa"
+    ],
+    [
+      "h_vpaa",
+      "h_fac"
+    ],
+    [
+      "h_fac",
+      "h_e105s"
+    ],
+    [
+      "h_e105s",
+      "h_lib"
+    ],
+    [
+      "h_lib",
+      "h_f104"
+    ],
+    [
+      "h_f104",
+      "h_f103"
+    ],
+    [
+      "h_f103",
+      "h_f102"
+    ],
+    [
+      "h_f102",
+      "h_f101"
+    ],
+    [
+      "h_f101",
+      "exit_gate"
+    ],
+    [
+      "exit_gate",
+      "guard_house"
+    ],
+    [
+      "h_f204",
+      "h_f203"
+    ],
+    [
+      "h_f203",
+      "h_osas"
+    ],
+    [
+      "h_osas",
+      "h_tech"
+    ],
+    [
+      "h_tech",
+      "entry_stairs"
+    ],
+    [
+      "h_j209",
+      "h_j208"
+    ],
+    [
+      "h_j208",
+      "h_j207"
+    ],
+    [
+      "h_j207",
+      "h_j206"
+    ],
+    [
+      "h_j309",
+      "h_j308"
+    ],
+    [
+      "h_j308",
+      "h_j307"
+    ],
+    [
+      "h_j307",
+      "h_j306"
+    ],
+    [
+      "h_j106",
+      "jpdd_stairs"
+    ],
+    [
+      "jpdd_stairs",
+      "h_j206"
+    ],
+    [
+      "jpdd_stairs",
+      "h_j306"
+    ],
+    [
+      "b104",
+      "h_b104"
+    ],
+    [
+      "b103",
+      "h_b103"
+    ],
+    [
+      "b102",
+      "h_b102"
+    ],
+    [
+      "b101",
+      "h_b101"
+    ],
+    [
+      "restroom_b_m",
+      "h_crb"
+    ],
+    [
+      "restroom_b_f",
+      "h_crb"
+    ],
+    [
+      "b105",
+      "h_b105"
+    ],
+    [
+      "b106",
+      "h_b106"
+    ],
+    [
+      "b107",
+      "h_b107"
+    ],
+    [
+      "west_safety",
+      "h_ws"
+    ],
+    [
+      "carpentry",
+      "h_carp"
+    ],
+    [
+      "chemistry_lab",
+      "h_chem"
+    ],
+    [
+      "science_lab_a108",
+      "h_sci"
+    ],
+    [
+      "a107",
+      "h_a107"
+    ],
+    [
+      "a106",
+      "h_a106"
+    ],
+    [
+      "a105",
+      "h_a105"
+    ],
+    [
+      "a104",
+      "h_a104"
+    ],
+    [
+      "a103",
+      "h_a103"
+    ],
+    [
+      "a102",
+      "h_a102"
+    ],
+    [
+      "jpdd_109",
+      "h_j109"
+    ],
+    [
+      "jpdd_108",
+      "h_j108"
+    ],
+    [
+      "jpdd_107",
+      "h_j107"
+    ],
+    [
+      "jpdd_106",
+      "h_j106"
+    ],
+    [
+      "jpdd_209",
+      "h_j209"
+    ],
+    [
+      "jpdd_208",
+      "h_j208"
+    ],
+    [
+      "jpdd_207",
+      "h_j207"
+    ],
+    [
+      "jpdd_206",
+      "h_j206"
+    ],
+    [
+      "jpdd_309",
+      "h_j309"
+    ],
+    [
+      "jpdd_308",
+      "h_j308"
+    ],
+    [
+      "jpdd_307",
+      "h_j307"
+    ],
+    [
+      "jpdd_306",
+      "h_j306"
+    ],
+    [
+      "jpdd_it",
+      "jpdd_stairs"
+    ],
+    [
+      "restroom_jpdd",
+      "jpdd_stairs"
+    ],
+    [
+      "hrmt_lab",
+      "h_e106"
+    ],
+    [
+      "comlab_1",
+      "h_e107"
+    ],
+    [
+      "comlab_2",
+      "h_e108"
+    ],
+    [
+      "security_lab",
+      "h_e109"
+    ],
+    [
+      "rotc_office",
+      "h_e110"
+    ],
+    [
+      "business_office",
+      "h_fin"
+    ],
+    [
+      "hs_library_d",
+      "h_d1"
+    ],
+    [
+      "d104",
+      "h_d1"
+    ],
+    [
+      "d102",
+      "h_d2"
+    ],
+    [
+      "d105",
+      "h_d2"
+    ],
+    [
+      "d103",
+      "h_d3"
+    ],
+    [
+      "d106",
+      "h_d3"
+    ],
+    [
+      "d107",
+      "h_d4"
+    ],
+    [
+      "d108",
+      "h_d5"
+    ],
+    [
+      "e101",
+      "h_e101"
+    ],
+    [
+      "e102",
+      "h_e102"
+    ],
+    [
+      "e103",
+      "h_e103"
+    ],
+    [
+      "e104",
+      "h_e104"
+    ],
+    [
+      "gso_office",
+      "h_e105"
+    ],
+    [
+      "extension_e115",
+      "h_e115"
+    ],
+    [
+      "archive_e114",
+      "h_e114"
+    ],
+    [
+      "vpaa_room",
+      "h_vpaa"
+    ],
+    [
+      "faculty_college",
+      "h_fac"
+    ],
+    [
+      "south_safety",
+      "h_vpaa"
+    ],
+    [
+      "automotive_lab_c101",
+      "h_c101"
+    ],
+    [
+      "c102",
+      "h_c102"
+    ],
+    [
+      "c103",
+      "h_c103"
+    ],
+    [
+      "c104",
+      "h_c104"
+    ],
+    [
+      "c105",
+      "h_c105"
+    ],
+    [
+      "school_clinic_c106",
+      "h_clinic"
+    ],
+    [
+      "c107",
+      "h_c107"
+    ],
+    [
+      "c108",
+      "h_c108"
+    ],
+    [
+      "c109",
+      "h_c109"
+    ],
+    [
+      "c110",
+      "h_c110"
+    ],
+    [
+      "college_library",
+      "h_lib"
+    ],
+    [
+      "f104",
+      "h_f104"
+    ],
+    [
+      "f103",
+      "h_f103"
+    ],
+    [
+      "f102",
+      "h_f102"
+    ],
+    [
+      "f101",
+      "h_f101"
+    ],
+    [
+      "f204",
+      "h_f204"
+    ],
+    [
+      "f203",
+      "h_f203"
+    ],
+    [
+      "osas_office",
+      "h_osas"
+    ],
+    [
+      "tech_voc_office",
+      "h_tech"
+    ],
+    [
+      "jpdd_sublobby",
+      "entry_stairs"
+    ],
+    [
+      "jpdd_sublobby",
+      "h_sub"
+    ],
+    [
+      "jpdd_sublobby",
+      "h_side_101"
+    ],
+    [
+      "h_side_101",
+      "jpdd_101"
+    ],
+    [
+      "h_side_101",
+      "h_side_102"
+    ],
+    [
+      "h_side_102",
+      "jpdd_102"
+    ],
+    [
+      "h_side_102",
+      "h_side_103"
+    ],
+    [
+      "h_side_103",
+      "jpdd_103"
+    ],
+    [
+      "h_side_103",
+      "h_side_104"
+    ],
+    [
+      "h_side_104",
+      "jpdd_104"
+    ],
+    [
+      "h_side_104",
+      "h_side_105"
+    ],
+    [
+      "h_side_105",
+      "jpdd_105"
+    ],
+    [
+      "h_side_105",
+      "h_j106"
+    ],
+    [
+      "h_side_201",
+      "jpdd_201"
+    ],
+    [
+      "h_side_201",
+      "h_side_202"
+    ],
+    [
+      "h_side_202",
+      "jpdd_202"
+    ],
+    [
+      "h_side_202",
+      "h_side_203"
+    ],
+    [
+      "h_side_203",
+      "jpdd_203"
+    ],
+    [
+      "h_side_203",
+      "h_side_204"
+    ],
+    [
+      "h_side_204",
+      "jpdd_204"
+    ],
+    [
+      "h_side_204",
+      "h_side_205"
+    ],
+    [
+      "h_side_205",
+      "jpdd_205"
+    ],
+    [
+      "h_side_205",
+      "h_j206"
+    ],
+    [
+      "h_side_301",
+      "jpdd_301"
+    ],
+    [
+      "h_side_301",
+      "h_side_302B"
+    ],
+    [
+      "h_side_302B",
+      "jpdd_302B"
+    ],
+    [
+      "h_side_302B",
+      "h_side_302A"
+    ],
+    [
+      "h_side_302A",
+      "jpdd_302A"
+    ],
+    [
+      "h_side_302A",
+      "h_side_303"
+    ],
+    [
+      "h_side_303",
+      "jpdd_303"
+    ],
+    [
+      "h_side_303",
+      "h_side_304"
+    ],
+    [
+      "h_side_304",
+      "jpdd_304"
+    ],
+    [
+      "h_side_304",
+      "h_side_305"
+    ],
+    [
+      "h_side_305",
+      "jpdd_305"
+    ],
+    [
+      "h_side_305",
+      "h_j306"
+    ],
+    [
+      "exit_gate",
+      "field_safety"
+    ],
+    [
+      "jpdd_sublobby",
+      "h_f101"
+    ],
+    [
+      "field_safety",
+      "jpdd_stairs"
+    ]
+  ]
+}

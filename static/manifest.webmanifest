@@ -1,0 +1,10 @@
+{
+  "name": "i-Link AR Campus Navigation",
+  "short_name": "i-Link Nav",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050b14",
+  "theme_color": "#00f2fe",
+  "description": "Indoor AR navigation with shortest-path routing for i-Link College."
+}

@@ -1,0 +1,12 @@
+# CLI deploy uses: npx netlify deploy --dir=../app --prod
+# Linked Netlify sites should set Publish directory to `app` (repo root).
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), geolocation=(self), microphone=(), payment=()"
